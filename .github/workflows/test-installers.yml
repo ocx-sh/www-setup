@@ -32,7 +32,7 @@ jobs:
     uses: ./.github/workflows/_changes.yml
 
   # Linux: the nu/fish/elvish interpreters are bootstrapped from ocx.toml by the
-  # setup-ocx action (installs ocx + `ocx pull`); the suite runs under `ocx run
+  # setup-ocx action (installs ocx + `ocx pull`); the suite runs under `ocx exec
   # nushell fish elvish` so the per-shell suites EXECUTE rather than self-skip on
   # `command -v`. The cross-distro libc matrix lives in verify-distros.yml.
   bats-linux:
@@ -58,14 +58,14 @@ jobs:
         env:
           OCX_TEST_REQUIRE_SHELLS: '1'
           CENSUS_SKIP_OK: ''
-        run: ocx run -g all nushell fish elvish -- bash scripts/bats-ci.sh
+        run: ocx exec -g all nushell fish elvish -- bash scripts/bats-ci.sh
       # The publish/dist scripts and the docker harness. Linux only: docker-harness.bats reads /etc/os-release.
       - name: Run bats for the scripts and the docker harness (tests/scripts)
         env:
           OCX_TEST_REQUIRE_SHELLS: '1'
           CENSUS_SKIP_OK: ''
           TESTS_DIR: tests/scripts
-        run: ocx run -g all shellcheck shfmt nushell fish elvish -- bash scripts/bats-ci.sh tests/scripts
+        run: ocx exec -g all shellcheck shfmt nushell fish elvish -- bash scripts/bats-ci.sh tests/scripts
 
   # Interpreter floors. The main legs run the newest nu, fish and elvish the toolchain locks; each suite
   # below runs the same file on the oldest interpreter its installer declares, in the distro that ships
@@ -94,7 +94,7 @@ jobs:
           CENSUS_SKIP_OK: ''
           TESTS_DIR: tests/install/nu
           BINDING: nushell-${{ matrix.end }}
-        run: ocx run -g nurange "$BINDING" -- bash scripts/bats-ci.sh tests/install/nu
+        run: ocx exec -g nurange "$BINDING" -- bash scripts/bats-ci.sh tests/install/nu
 
   bats-floor-containers:
     name: Bats ${{ matrix.shell }} floor (${{ matrix.image }})
@@ -158,7 +158,7 @@ jobs:
           CENSUS_SKIP_OK: 'GNU wget not installed|timeout[(]1[)] not available|busybox has no macOS build'
           CENSUS_EXCLUDE: ':(exclude)tests/install/dist.bats'
         run: |
-          ocx run -g all nushell fish elvish -- bash scripts/bats-ci.sh \
+          ocx exec -g all nushell fish elvish -- bash scripts/bats-ci.sh \
             tests/install/env-knobs.bats \
             tests/install/exit-codes.bats \
             tests/install/print-path.bats \
@@ -197,7 +197,7 @@ jobs:
           # Pre-warm only the default [tools] group. fish ([group.unix]) and
           # pwsh ([group.linux]) ship no windows leaf; pulling/resolving either
           # on Windows exits 78. The default scope is all windows-capable, and
-          # `ocx run nushell|elvish` below resolves that same default scope —
+          # `ocx exec nushell|elvish` below resolves that same default scope —
           # so neither is ever referenced.
           groups: default
       - name: Smoke (${{ matrix.label }})
@@ -211,7 +211,7 @@ jobs:
           $env:OCX_INSTALL_NO_SMOKETEST = '1'
           $env:OCX_INSTALL_PRINT_PATH = '1'
           $env:__OCX_TESTING_INSTALL_BINARY = $stub
-          $out = ocx run ${{ matrix.binding }} -- ${{ matrix.entry }}
+          $out = ocx exec ${{ matrix.binding }} -- ${{ matrix.entry }}
           if ($LASTEXITCODE -ne 0) { throw "${{ matrix.label }} exited $LASTEXITCODE" }
           $binDir = ($out | Select-Object -Last 1)
           if (-not (Test-Path (Join-Path $binDir 'ocx.exe'))) {

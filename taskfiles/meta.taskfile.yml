@@ -16,11 +16,11 @@ tasks:
     desc: Lint GitHub Actions workflows (actionlint + the ShellCheck profile, both via ocx.toml)
     # actionlint exits 0 without ShellCheck and ignores .shellcheckrc, so the precheck and the
     # optional checks travel on the command line; no severity floor.
-    cmd: ocx run shellcheck actionlint -- sh -c 'command -v shellcheck >/dev/null || exit 69; SHELLCHECK_OPTS="-o check-set-e-suppressed,deprecate-which" actionlint -oneline'
+    cmd: ocx exec shellcheck actionlint -- sh -c 'command -v shellcheck >/dev/null || exit 69; SHELLCHECK_OPTS="-o check-set-e-suppressed,deprecate-which" actionlint -oneline'
 
   hawkeye:
     desc: Verify license headers (hawkeye via ocx.toml)
-    cmd: ocx run hawkeye -- hawkeye check
+    cmd: ocx exec hawkeye -- hawkeye check
 
   markdownlint:
     desc: Lint Markdown files (markdownlint-cli2 is npm-only; CI runs it through the marketplace action)
@@ -35,4 +35,4 @@ tasks:
     # CHANGELOG.md is deliberately NOT scanned (matches verify.yml): git-cliff
     # writes the release-tag URL for the version being prepared, which 404s
     # until that tag is pushed — it would fail `task release:prepare` every time.
-    cmd: ocx run lychee -- lychee --cache --no-progress --exclude-path .claude/rules/code-docs/ --exclude-path .claude/rules/docs-quality/ --exclude-path .claude/rules/powershell-quality/ --exclude-path .claude/rules/shell-quality/ README.md .claude/rules/
+    cmd: ocx exec lychee -- lychee --cache --no-progress --exclude-path .claude/rules/code-docs/ --exclude-path .claude/rules/docs-quality/ --exclude-path .claude/rules/powershell-quality/ --exclude-path .claude/rules/shell-quality/ README.md .claude/rules/

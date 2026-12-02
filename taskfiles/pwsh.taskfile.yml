@@ -7,7 +7,7 @@
 version: '3'
 
 vars:
-  PWSH: '{{if eq OS "linux"}}ocx run -g all pwsh -- pwsh{{else}}pwsh{{end}} -NoProfile -NonInteractive'
+  PWSH: '{{if eq OS "linux"}}ocx exec -g all pwsh -- pwsh{{else}}pwsh{{end}} -NoProfile -NonInteractive'
   PSA_VERSION: '1.25.0'
 
 tasks:

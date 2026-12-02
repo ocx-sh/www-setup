@@ -9,11 +9,11 @@ version: '3'
 tasks:
   changelog:
     desc: Update CHANGELOG.md from git history
-    cmd: ocx run git-cliff -- git-cliff --output CHANGELOG.md
+    cmd: ocx exec git-cliff -- git-cliff --output CHANGELOG.md
 
   changelog:preview:
     desc: Preview unreleased changes
-    cmd: ocx run git-cliff -- git-cliff --unreleased
+    cmd: ocx exec git-cliff -- git-cliff --unreleased
 
   # Version selection:
   #   task release:prepare                 # interactive menu: auto, patch, minor or major
@@ -40,13 +40,13 @@ tasks:
           if [ -n "{{.VERSION}}" ]; then
             printf 'v%s' "{{.VERSION | default "" | trimPrefix "v"}}"
           elif [ "{{.BUMP}}" = "auto" ]; then
-            ocx run git-cliff -- git-cliff --bumped-version
+            ocx exec git-cliff -- git-cliff --bumped-version
           else
-            ocx run git-cliff -- git-cliff --bumped-version --bump "{{.BUMP}}"
+            ocx exec git-cliff -- git-cliff --bumped-version --bump "{{.BUMP}}"
           fi
     cmds:
       - echo "Next version:{{.NEXT_VERSION}}"
-      - ocx run git-cliff -- git-cliff --tag "{{.NEXT_VERSION}}" -o CHANGELOG.md
+      - ocx exec git-cliff -- git-cliff --tag "{{.NEXT_VERSION}}" -o CHANGELOG.md
       - task verify
       - |
         echo ""
