@@ -40,7 +40,7 @@ jobs:
   # Shell lint gates. Each interpreter (shellcheck/shfmt, pwsh, nu, fish, elvish)
   # is bootstrapped from ocx.toml by the setup-ocx action, which installs ocx and
   # runs `ocx pull` to materialize the pinned toolchain — then `task <shell>:verify`
-  # invokes the gate exactly as it runs locally (`ocx run <binding> -- <tool>`).
+  # invokes the gate exactly as it runs locally (`ocx exec <binding> -- <tool>`).
   # No ad-hoc apt/tarball shell installs. Each job scopes its pull (`groups:`)
   # to the group(s) its gate actually names, so it does not download the whole
   # toolchain (pwsh alone is ~140 MB, in [group.linux]).

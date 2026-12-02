@@ -7,7 +7,7 @@
 
 # Bootstrap the OCX package manager itself inside a clean distro container, so
 # downstream steps can provision the project toolchain (nu/fish/elvish/pwsh, ...)
-# straight from ocx.toml via `ocx run` / `ocx pull`.
+# straight from ocx.toml via `ocx exec` / `ocx pull`.
 #
 # This is the container analogue of the `ocx-sh/setup-ocx` GitHub Action: the
 # action is a node24 JS action and does not run cleanly inside musl (Alpine)
@@ -20,7 +20,7 @@
 
 set -eu
 
-OCX_VERSION="${OCX_VERSION:-0.5.0}"
+OCX_VERSION="${OCX_VERSION:-0.6.5}"
 DEST="${1:-/usr/local/bin}"
 REPO="ocx-sh/ocx"
 

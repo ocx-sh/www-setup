@@ -9,7 +9,7 @@
 # ls-files`), the download/extract chain (curl, ca-certificates, tar, xz), and
 # the Bats fixture harness deps (python3 for the HTTPS server, coreutils for
 # sha256sum, findutils, grep, bash). The target SHELLS themselves (nu/fish/
-# elvish) are NOT installed here -- they come from ocx.toml via `ocx run`.
+# elvish) are NOT installed here -- they come from ocx.toml via `ocx exec`.
 # (pwsh is not among them: ocx.sh/powershell/powershell ships glibc-only
 # leaves, so it cannot come from ocx on Alpine/musl.) The sh suite also runs
 # the installer under dash, busybox ash, ksh and zsh, the Windows suite reads
