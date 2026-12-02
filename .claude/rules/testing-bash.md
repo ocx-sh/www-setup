@@ -301,12 +301,12 @@ runner (a hand-listed suite that never runs is green by omission). Both run unde
   context, so count-1 works; a literal `-1` does not). No `declare -A`, `mapfile`,
   or `${var,,}`/`${var^^}`. For checksums use `server_sha256`, never bare
   `sha256sum` (macOS ships `shasum`, not `sha256sum`). The macOS leg runs the
-  install suites (sh + nu + fish + elvish, via `ocx run -g all nushell fish
+  install suites (sh + nu + fish + elvish, via `ocx exec -g all nushell fish
   elvish`); `dist.bats` is excluded (CI-side Linux generator). `-g all` is
   required because fish lives in ocx.toml `[group.unix]` (no windows leaf), not
   the default `[tools]` scope; pwsh lives in `[group.linux]` (Linux has
   glibc leaves only; the locked package also has darwin and windows leaves, but
-  those hosts use a system pwsh) — `ocx run` resolves only named tools, so
+  those hosts use a system pwsh) — `ocx exec` resolves only named tools, so
   neither blocks a macOS run, but the setup-ocx pull is scoped `default,unix` on
   macOS.
 

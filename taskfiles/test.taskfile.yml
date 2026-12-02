@@ -3,7 +3,7 @@
 version: '3'
 
 vars:
-  PWSH: '{{if eq OS "linux"}}ocx run -g all pwsh -- pwsh{{else}}pwsh{{end}} -NoProfile -NonInteractive'
+  PWSH: '{{if eq OS "linux"}}ocx exec -g all pwsh -- pwsh{{else}}pwsh{{end}} -NoProfile -NonInteractive'
   PESTER_VERSION: '6.2.0'
 
 tasks:
@@ -32,14 +32,14 @@ tasks:
         msg: 'bsdtar required to read the .zip fixtures of tests/install/windows.bats (Debian/Ubuntu: libarchive-tools)'
       - sh: command -v sha256sum
         msg: 'sha256sum required for fixture checksum generation'
-    # nu/fish/elvish come from ocx.toml via `ocx run`, and OCX_TEST_REQUIRE_SHELLS turns an absent
+    # nu/fish/elvish come from ocx.toml via `ocx exec`, and OCX_TEST_REQUIRE_SHELLS turns an absent
     # interpreter into a failure instead of a skip. The census budget allows only platform-fact skips.
     env:
       OCX_TEST_REQUIRE_SHELLS: '1'
       CENSUS_SKIP_OK: 'GNU wget not installed|timeout[(]1[)] not available'
     cmds:
-      - ocx run -g all nushell fish elvish -- bash scripts/bats-ci.sh tests/install/dist.bats tests/install/env-knobs.bats tests/install/exit-codes.bats tests/install/print-path.bats tests/install/windows.bats tests/install/nu tests/install/fish tests/install/elvish
-      - ocx run -g all shellcheck shfmt nushell fish elvish -- env TESTS_DIR=tests/scripts bash scripts/bats-ci.sh tests/scripts
+      - ocx exec -g all nushell fish elvish -- bash scripts/bats-ci.sh tests/install/dist.bats tests/install/env-knobs.bats tests/install/exit-codes.bats tests/install/print-path.bats tests/install/windows.bats tests/install/nu tests/install/fish tests/install/elvish
+      - ocx exec -g all shellcheck shfmt nushell fish elvish -- env TESTS_DIR=tests/scripts bash scripts/bats-ci.sh tests/scripts
 
   bats:lint:
     desc: Lint the .bats files for vacuous forms and unlisted suites (bats-lint.sh, bats-runner-list.sh)

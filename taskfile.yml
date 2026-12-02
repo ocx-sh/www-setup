@@ -17,7 +17,7 @@ includes:
   release: ./taskfiles/release.taskfile.yml
   meta: ./taskfiles/meta.taskfile.yml
   # Tool registrations (backed by ocx.taskfile.yml).
-  # NAME is the binding declared in ocx.toml [tools]; `ocx run NAME -- BINARY`
+  # NAME is the binding declared in ocx.toml [tools]; `ocx exec NAME -- BINARY`
   # composes the toolchain env. bats is NOT registered here — it is a vendored
   # git submodule (external/bats-core), not an OCX package. markdownlint-cli2
   # is npm-only (no OCX package); CI runs it, meta:markdownlint needs a local one.
@@ -43,7 +43,7 @@ tasks:
     # Reads every [tools] binding from ocx.toml, resolves each tag to a digest,
     # writes ocx.lock, and pre-warms the object store. This is the single source
     # of truth for the toolchain — the shell lint/test gates bootstrap their
-    # interpreters (nu/fish/elvish/pwsh) from these same bindings via `ocx run`.
+    # interpreters (nu/fish/elvish/pwsh) from these same bindings via `ocx exec`.
     cmds:
       - ocx lock
 
@@ -79,7 +79,7 @@ tasks:
   ci:verify:
     desc: Workflow and Taskfile checks (ci-steps, ci-taint, ci-orand, ci-task-pipefail, ci-extract-lint, job and pwsh run lint)
     # ShellCheck must be on PATH: ci-extract-lint feeds it the shell bodies embedded in the Taskfiles.
-    cmd: ocx run shellcheck -- bash scripts/ci-verify.sh
+    cmd: ocx exec shellcheck -- bash scripts/ci-verify.sh
 
   ci:zizmor:
     desc: Workflow security audit (zizmor 1.30.1, regular persona, medium floor; config in zizmor.yml; CI runs it online in verify.yml)
@@ -99,7 +99,7 @@ tasks:
       # Strip any leading v AND any prerelease suffix so this always exercises
       # the stable channel (which writes both the latest/ and next/ pointers).
       VERSION:
-        sh: 'set -o pipefail; ocx run git-cliff -- git-cliff --bumped-version | sed "s/^v//; s/-.*//"'
+        sh: 'set -o pipefail; ocx exec git-cliff -- git-cliff --bumped-version | sed "s/^v//; s/-.*//"'
     cmd: DRY_RUN=1 VERSION={{.VERSION}} scripts/publish-installers.sh
 
   publish:dev-dry-run:

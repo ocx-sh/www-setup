@@ -4,8 +4,8 @@
 # namespace (e.g., `lychee:`, `git-cliff:`) — callers interact with
 # the tool, not with OCX directly.
 #
-# `ocx run NAME -- BINARY ...` composes the project toolchain env. NAME is the
-# binding declared in ocx.toml [tools] (ocx run takes binding NAMES, not
+# `ocx exec NAME -- BINARY ...` composes the project toolchain env. NAME is the
+# binding declared in ocx.toml [tools] (ocx exec takes binding NAMES, not
 # package refs). The package ref (e.g. ocx.sh/lychee/lychee:0) lives ONLY in
 # ocx.toml.
 #
@@ -23,7 +23,7 @@
 #     vars: { ARGS: '--offline' }                   # extra args
 #
 # Identity vars (set at include time):
-#   NAME — ocx.toml [tools] binding name (passed to `ocx run`)
+#   NAME — ocx.toml [tools] binding name (passed to `ocx exec`)
 #   TOOL — binary name
 #   GLOB — git ls-files glob pattern
 
@@ -37,7 +37,7 @@ tasks:
     preconditions:
       - sh: '[ -n "$(git ls-files "{{.GLOB}}")" ]'
         msg: 'No {{.GLOB}} files found, skipping {{.TOOL}}'
-    cmd: ocx run {{.NAME}} -- {{.TOOL}} {{.ARGS}} {{.FILES}}
+    cmd: ocx exec {{.NAME}} -- {{.TOOL}} {{.ARGS}} {{.FILES}}
     vars:
       ARGS: '{{.ARGS | default ""}}'
       FILES:
@@ -47,6 +47,6 @@ tasks:
     internal: true
     requires:
       vars: [NAME, TOOL]
-    cmd: ocx run {{.NAME}} -- {{.TOOL}} {{.ARGS}}
+    cmd: ocx exec {{.NAME}} -- {{.TOOL}} {{.ARGS}}
     vars:
       ARGS: '{{.ARGS | default ""}}'

@@ -10,7 +10,7 @@ tasks:
   verify:
     desc: Shell script quality gate (scripts/shell-gate.sh, bats lint, comment hex scan)
     cmds:
-      - ocx run -g all shellcheck shfmt nushell fish elvish -- bash scripts/shell-gate.sh
+      - ocx exec -g all shellcheck shfmt nushell fish elvish -- bash scripts/shell-gate.sh
       - task: :test:bats:lint
       - |
         hits=$(awk -f scripts/hex_in_comment.awk src/install.sh src/install.ps1 src/install.nu src/install.fish src/install.elv)
@@ -21,7 +21,7 @@ tasks:
 
   format:
     desc: Format shell scripts with shfmt (style from .editorconfig)
-    cmd: ocx run shfmt -- bash scripts/shell-format.sh
+    cmd: ocx exec shfmt -- bash scripts/shell-format.sh
 
   weaken:
     desc: Print every added line that weakens a check (SH-CORE-01); BASE defaults to origin/main
